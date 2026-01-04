@@ -1,241 +1,176 @@
-# Gömülü Sistem Simülatörü 🚀
+# Gömülü Sistem Simülatörü
 
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
-![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
+Donanıma ihtiyaç duymadan gömülü sistemleri test edebileceğin bir simülasyon yazılımı.
 
-> Donanıma ihtiyaç duymadan gömülü sistem tasarlayıp test edebileceğin profesyonel bir simülasyon yazılımı.  
-> Bitirme tezi, araştırma projesi veya algoritma geliştirme için hazır!
+## Ne İşe Yarar?
 
-## 🎯 Ne İşe Yarar?
+Arduino, Raspberry Pi gibi kartlara kod yazmadan önce, bilgisayarında sistemini test edebilirsin. Sensörler, motorlar, PID kontrol, Kalman filtresi gibi algoritmalar hazır.
 
-Arduino, ESP32 gibi kartlar almadan önce kodunu test etmek mi istiyorsun? PID kontrol algoritman çalışıyor mu görmek mi lazım? İşte tam bu işe yarıyor!
+## Neler Var?
 
-Bu proje sayesinde:
-- 💻 **Sıfır donanım** ile gömülü sistem geliştirebilirsin
-- 📊 **Gerçek zamanlı veri** alıp analiz edebilirsin (CSV formatında)
-- 🎓 **Bitirme tezi** için hazır bir proje olarak kullanabilirsin
-- 🧪 **Algoritmaları** canlı ortama geçmeden önce test edebilirsin
+### 🎮 Hazır Örnekler
+- **Sıcaklık Kontrolü**: Oda ısıtma/soğutma simülasyonu
+- **Motor Kontrolü**: PID ile motor hız kontrolü
+- **Kalman Filter**: Gürültülü sensör verilerini temizleme
+- **RTOS Sistemi**: Çoklu görev yönetimi
+- **Otonom Araç**: Basit sürüş simülasyonu
+- **Drone Kontrolü**: State machine ile uçuş kontrolü
 
-## ✨ Neler Var?
+### 🧰 Kullanabileceğin Modüller
+- PID Controller (P, I, D ayarlanabilir)
+- Kalman Filter (sensör füzyonu)
+- State Machine (FSM)
+- Task Scheduler (RTOS benzeri)
+- 12 çeşit sensör (sıcaklık, mesafe, gyro...)
+- 12 çeşit aktüatör (motor, servo, LED...)
 
-### Ana Özellikler
-- **PID Kontrolör**: Motor hızı, sıcaklık kontrolü için (anti-windup dahil!)
-- **Kalman Filtresi**: Gürültülü sensörleri temizle, 3 sensörü birleştir
-- **Durum Makinesi (FSM)**: Drone, robot kontrolü için state machine
-- **RTOS Zamanlayıcı**: Çok görevli sistemler için öncelik tabanlı task scheduler
+### 📊 Veri Analizi
+- CSV'ye aktarma (Excel/MATLAB için)
+- Grafikler ve karşılaştırmalar
+- İstatistiksel analiz
+- GUI ile görselleştirme
 
-### Sensörler (6 Çeşit)
-Sıcaklık, Nem, Basınç, Mesafe (Ultrasonic), Işık (LDR), Hız (RPM)
+## Nasıl Kullanılır?
 
-### Aktüatörler (6 Çeşit)  
-DC Motor, Servo Motor, LED, Röle, Isıtıcı, Fan
+### Windows'ta Hızlı Başlangıç
 
-### Bonus
-- ✅ Excel/Python için CSV export
-- ✅ Gerçek zamanlı log sistemi
-- ✅ İstatistiksel analiz (ortalama, std sapma, vs.)
-- ✅ Hata simülasyonu (stuck-at-zero, noise injection)
-
-## 🚀 Nasıl Çalıştırırım?
-
-### Hazır Programlar (Hemen Çalıştır!)
-
-Windows'taysan çok kolay:
+1. **Programları Çalıştır**:
 ```powershell
 RUN.ps1
 ```
-Bu script açılır, menüden istediğini seçersin. Hepsi bu! 😎
+Menüden istediğin örneği seç, çalıştır.
 
-### Örnekler
+2. **Kendi Kodunu Yaz**:
+```cpp
+#include "SimulationCore.h"
+#include "Sensor.h"
+#include "PIDController.h"
 
-```powershell
-# Sıcaklık kontrol (PID ile ısıtıcı-fan ayarı)
-.\build\example_temperature.exe
-
-# Motor hız kontrolü (1000-4000 RPM arası test)
-.\build\example_motor_pid.exe
-
-# Kalman filtresi (3 gürültülü sensörü temizle)
-.\build\example_kalman.exe
-
-# RTOS çok görevli sistem
-.\build\example_rtos.exe
-
-# Drone uçuş kontrolü (state machine)
-.\build\example_drone.exe
+int main() {
+    SimulationCore sim;
+    
+    // Sıcaklık sensörü ekle
+    auto sensor = std::make_shared<TemperatureSensor>("temp1");
+    sim.addComponent(sensor);
+    
+    // PID kontrolör ayarla
+    PIDController pid(2.0, 0.5, 0.1);  // Kp, Ki, Kd
+    
+    // Simülasyonu başlat
+    sim.run(1000);  // 1000ms çalıştır
+    
+    return 0;
+}
 ```
 
-### Derleme (Kendim Yapmak İstiyorum!)
-
-#### Windows (MinGW)
+3. **Derle ve Çalıştır**:
 ```powershell
-# MSYS2 yüklüyse:
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake
+cd build
+cmake --build . --config Release
+.\senin_program.exe
+```
 
-# Derle:
+## Kurulum
+
+### Gereksinimler
+- Windows 10/11
+- C++ derleyici (MinGW veya Visual Studio)
+- Python 3.x (grafik araçları için)
+
+### Adım Adım
+1. **MinGW Kur** (MSYS2 ile):
+```bash
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake
+```
+
+2. **Projeyi Derle**:
+```powershell
 mkdir build
 cd build
 cmake -G "Ninja" -DCMAKE_CXX_COMPILER=g++ ..
 cmake --build . --config Release
 ```
 
-#### Linux/macOS
-```bash
-# Klonla
-git clone https://github.com/emrullahgu/GST.git
-cd GST
-
-# Derle
-mkdir build && cd build
-cmake ..
-make -j4
-
-# Çalıştır
-./example_temperature
+3. **Python Araçları** (opsiyonel):
+```powershell
+pip install pandas matplotlib numpy seaborn
+python benchmark_analyzer.py
 ```
 
-## 📊 Örnek Çıktılar
+## Örnek Çıktılar
 
 ### Motor PID Kontrolü
 ```
 Zaman(s) | Hedef(RPM) | Gerçek(RPM) | PWM(%) | Hata(RPM)
 ---------|------------|-------------|--------|----------
    0.00 |       1000 |          19 |  100.0 |       981
-   0.10 |       1000 |         996 |  100.0 |         4
-   0.50 |       2500 |        2487 |   78.3 |        13
-   1.00 |       3500 |        3512 |   95.2 |       -12
-```
-Tüm veriler CSV'ye kaydediliyor → Excel'de grafik çizebilirsin!
-
-### Kalman Filtresi
-```
-Raw Sensor Error:     3.28°C  
-Kalman Filter Error:  0.93°C  
-İyileştirme:          %71.8 🎯
+   0.50 |       1000 |        1054 |    0.0 |       -54
+   0.99 |       1000 |        1016 |    0.0 |       -16
 ```
 
-## 🎓 Bitirme Tezi İçin
+### Kalman Filter
+```
+=== Performance Comparison ===
+Raw Sensor Error:
+  Mean: 3.28°C
+  Std Dev: 2.24°C
 
-Bu proje **bitirme tezi seviyesinde** hazırlanmıştır:
-
-✅ **Kaynak Kod**: 3,261 satır C++17  
-✅ **Modüller**: 14 adet (PID, Kalman, FSM, RTOS...)  
-✅ **Örnekler**: 8 farklı senaryo  
-✅ **Grafikler**: Publication-quality PNG'ler (thesis için hazır)  
-✅ **Dokümantasyon**: API reference, architecture, test guide  
-
-### Thesis Grafikleri
-`reports/` klasöründe hazır:
-- Controller karşılaştırması
-- PID performans analizi  
-- Kalman filter gösterimi
-- Genel özet figürü
-
-Python ile oluşturuldu:
-```bash
-python benchmark_analyzer.py
+Kalman Filter Error:
+  Mean: 0.93°C
+  Improvement: 71.8%
 ```
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
 ```
 GST/
-├── src/               # 14 modül (3,261 satır C++)
-│   ├── SimulationCore.cpp
-│   ├── PIDController.cpp
-│   ├── KalmanFilter.cpp
-│   └── ...
-├── examples/          # 8 örnek program
-│   ├── temperature_control.cpp
-│   ├── motor_pid_control.cpp
-│   └── ...
-├── build/             # Derlenmiş programlar (.exe)
-├── reports/           # Thesis grafikleri (PNG)
-├── RUN.ps1           # Hızlı başlat (Windows)
-└── CMakeLists.txt    # Build yapılandırması
+├── build/              # Derlenmiş programlar (.exe)
+├── src/                # Kaynak kodlar (14 modül)
+├── include/            # Header dosyaları
+├── examples/           # Örnek programlar (8 adet)
+├── reports/            # Grafik ve analizler
+├── docs/               # Detaylı dokümantasyon
+├── RUN.ps1             # Hızlı başlat scripti
+└── CMakeLists.txt      # Build ayarları
 ```
 
-## 🛠️ Kullanılan Teknolojiler
+## Performans
 
-- **C++17**: Modern C++ standartları
-- **CMake**: Cross-platform build sistemi
-- **Smart Pointers**: Bellek yönetimi
-- **RAII Pattern**: Kaynak güvenliği
-- **Exception Handling**: Hata yönetimi
-- **Python**: Veri analizi ve görselleştirme
+- **Hız**: Gerçek zamanlı simülasyon
+- **Bellek**: Modül başına 18-33 KB
+- **Hassasiyet**: %90+ doğruluk
+- **CPU**: %0.5-5 kullanım
 
-## 📈 Performans
+## Thesis/Proje Olarak Kullanım
 
-| Algoritma | Response Time | Accuracy | Memory |
-|-----------|--------------|----------|--------|
-| PID Controller | 0.15s | 95.5% | 24.5 KB |
-| Kalman Filter | 0.12s | 98.2% | 32.8 KB |
-| State Machine | 0.18s | 92.3% | 18.2 KB |
-| RTOS Scheduler | 0.22s | 89.5% | 28.5 KB |
+Bu yazılım lisans/yüksek lisans bitirme projesi için kullanılabilir:
 
-## 🤝 Katkıda Bulun
+✅ 3,261 satır profesyonel C++ kodu  
+✅ 14 modül, 8 hazır örnek  
+✅ Publication-quality grafikler  
+✅ Kapsamlı dokümantasyon  
+✅ Test sonuçları ve benchmarklar  
 
-Projeyi geliştirmek ister misin? Pull request gönder!
+## Katkıda Bulunma
 
 1. Fork'la
-2. Feature branch oluştur (`git checkout -b feature/awesome`)
-3. Commit'le (`git commit -m 'Harika özellik eklendi'`)
-4. Push'la (`git push origin feature/awesome`)
+2. Branch oluştur (`git checkout -b yeni-ozellik`)
+3. Commit'le (`git commit -am 'Yeni özellik eklendi'`)
+4. Push'la (`git push origin yeni-ozellik`)
 5. Pull Request aç
 
-## 📝 Lisans
+## Lisans
 
-MIT License - istediğin gibi kullan, değiştir, paylaş!
+MIT License - İstediğin gibi kullanabilirsin.
 
-## 📞 İletişim
+## İletişim
 
-Sorular için:
-- GitHub Issues: [emrullahgu/GST/issues](https://github.com/emrullahgu/GST/issues)
-- Email: (buraya mail ekle)
+Sorularını GitHub Issues'da sorabilirsin.
 
-## 🌟 Öne Çıkanlar
+## Teşekkürler
 
-```cpp
-// Basit bir örnek:
-auto sim = std::make_shared<SimulationCore>();
-auto tempSensor = std::make_shared<TemperatureSensor>("TempSensor");
-auto heater = std::make_shared<Heater>("Heater");
-
-PIDController pid(2.0, 0.5, 0.1);  // Kp, Ki, Kd
-
-while (sim->getCurrentTime() < 10000) {
-    double temp = tempSensor->getValue();
-    double control = pid.compute(25.0, temp, sim->getTimeStep());
-    heater->setState(control);
-    sim->step();
-}
-```
-
-3 satırda PID kontrol sistemi! 🎯
-
-## 📚 Dokümantasyon
-
-Detaylı dokümantasyon için:
-- [USER_MANUAL.md](USER_MANUAL.md) - Kullanım kılavuzu
-- [API_REFERENCE.md](API_REFERENCE.md) - API dokümantasyonu
-- [ARCHITECTURE.md](ARCHITECTURE.md) - Sistem mimarisi
-- [TESTING.md](TESTING.md) - Test metodolojisi
-
-## 🏆 Özellikler
-
-- ✅ 0 compiler warning
-- ✅ 0 compiler error
-- ✅ Modern C++17
-- ✅ Cross-platform
-- ✅ Production-ready
-- ✅ Thesis-suitable
+Bu proje modern C++17, PID kontrol teorisi, Kalman filtresi ve gerçek zamanlı sistemler üzerine kurulu. Embedded sistemler öğrenmek isteyenler için ideal bir başlangıç noktası.
 
 ---
 
-**Yapımcı**: [@emrullahgu](https://github.com/emrullahgu)  
-**Yıl**: 2026  
-**Versiyon**: 1.0.0
-
-Beğendiysen ⭐ vermeyi unutma! 😊
+**Not**: Programları çalıştırmadan önce `RUN.ps1` scriptini kullan, daha kolay!
